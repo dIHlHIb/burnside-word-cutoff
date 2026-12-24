@@ -1,0 +1,303 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=1.02in,bottom=1.05in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,url,fancyhdr}
+\definecolor{ink}{RGB}{21,55,87}
+\definecolor{sea}{RGB}{0,103,104}
+\definecolor{grey}{RGB}{78,91,99}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Cutoff for the Burnside chain on words with a growing alphabet) /Author (dIHlHIb)}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{grey}{Cutoff for the Burnside chain on words}}
+\fancyhead[R]{\small\textcolor{sea}{dIHlHIb}}
+\fancyfoot[C]{\small\textcolor{grey}{\thepage}}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\raggedbottom
+\newcommand{\sect}[1]{\section{\color{ink}#1}}
+\newcommand{\head}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\opening}[1]{\thispagestyle{plain}
+{\Large\bfseries\color{ink}#1\par}
+{\normalsize dIHlHIb\quad\textcolor{grey}{24 December 2026}\par}
+\vspace{5pt}{\color{sea}\hrule height .9pt}\vspace{6pt}}
+\newcommand{\disclose}{\smallskip\par{\small\head{Disclosure.}Proofs, programs and text were produced with heavy use of AI systems. Independent AI reviews re-derived the proofs. No human expert or journal has reviewed this work.\par}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+
+\opening{Cutoff for the Burnside chain on words\\with a growing alphabet}
+
+\head{Abstract.}Consider the action of the symmetric group on the values of a word of length \(n\) over \(k\ge n\) symbols. Let \(m\log m=n\). The Burnside chain has worst-case total variation cutoff at \(m\log\min\{\sqrt k,m\}\). Forgetting the names of the symbols leaves a chain that mixes in order \(m\) steps. The proof first contracts the number of occupied symbols, then conditions on its entire trajectory to track the survival of individual names and higher-order correlations.
+
+\sect{The question and the answer}
+Paguyo [1, v3, pp.\ 2--3] considers the following step on \([k]^n\). Choose a uniform permutation of the \(k\) symbols fixing every symbol in the current word. Draw each coordinate of the new word independently and uniformly from the symbols fixed by the permutation. The action renames values. A permutation of positions would define a different process.
+
+Write \(K\) for this kernel, \(\pi\) for its stationary law and
+\[
+ d(t)=\max_x\frac12\sum_y|K^t(x,y)-\pi(y)|,\qquad
+ t_{\rm mix}(\eps)=\min\{t:d(t)\le\eps\}.
+\]
+Theorem 1.1 of [1] gives \(d(t)\le n(1-1/(2k))^t\). Section 6.3, pp.\ 13--14, conjectures the word-chain lower bound \(t_{\rm mix}=\Omega(n/\log n)\) for \(k\ge n\), suggesting a start at the constant word. We prove that bound from this start and locate the worst-case transition. All logarithms are natural.
+
+\head{Theorem 1.}Let \(m>1\) solve \(m\log m=n\). Along every sequence \(k=k(n)\ge n\), put
+\[
+ T=mL,\qquad L=\min\{\tfrac12\log k,\log m\}.
+\]
+For each fixed \(0<\delta<1\),
+\[
+ d(\lfloor(1-\delta)T\rfloor)\longrightarrow1,\qquad
+ d(\lceil(1+\delta)T\rceil)\longrightarrow0.
+\]
+In particular \(t_{\rm mix}(\eps)\sim T\) for each fixed \(0<\eps<1\). For \(k=n\) the leading time is \(n/2\), and for \(k\ge m^2\) it is \(n\).
+
+\head{Related work.}Feng [2, Theorem 4.14] treats the dual process, including transferred bounds in the growing-alphabet regime. Lacoin and Leblond [3] obtained the same two logarithmic regimes for exclusion with a conserved number of particles on a complete graph, on a different clock. Feng and Paguyo [5] give a Gaussian cutoff profile for the Burnside chain on a fixed alphabet in which the symmetric group permutes positions, a different action. Here both the occupied set and the intermediate fixed set have random sizes. Our proof controls the effect of the random sizes uniformly in \(k\).
+
+\newpage
+\sect{Two reductions and equilibrium tails}
+Let \(U\) be the used set and \(J=|U|\). The intermediate fixed set has size \(F=J+Y\), where \(Y\) counts fixed points of a uniform permutation of \(k-J\) symbols. Given \(F=f\), the new count has the law of \(X_f\), the number of occupied boxes after \(n\) independent uniform throws in \(f\) boxes. Conditional on successive sizes \(i,f,j\), go from the current \(i\)-set uniformly to a containing \(f\)-set, then uniformly to a \(j\)-subset. This follows by symmetry at each half step. It remains true given the entire size path since future sizes depend on the past only through the current size.
+
+The uniform law on compatible pairs (word, permutation fixing its symbols) has the two resampling laws as its conditional distributions. Its word marginal is stationary, with mass proportional to \((k-j)!\) per word using \(j\) distinct symbols. Every transition has positive probability by choosing the identity permutation. Each partition of the positions into \(j\) blocks corresponds to \((k)_j=k!/(k-j)!\) words. Thus the partition is uniform, \(J\) has masses \(S(n,j)/B_n\) for Stirling numbers of the second kind and Bell number \(B_n\), and \(U\) given \(J\) is uniform.
+
+After one step, conditional on the used set the word is uniform among surjections onto that set. Given the block count the partition is uniform at that count. Thus total variation equals that for the used set in the first case and for the count in the second, by summing over the disjoint fibers.
+
+\head{Moments.}Write \((a)_d\) for a falling factorial. Counting ordered fixed tuples gives \(\mathbb E(Y)_d=1\) for \(d\le k-J\), zero beyond, conditional on \(J\). In particular \(\Pr(Y\ge d)\le1/d!\), \(\mathbb E Y^2\le2\), and \(\mathbb E Y=1\) when \(J<k\). With \(D_f=f-X_f\), \(\mu_f=f e^{-n/f}\),
+\[
+ \mathbb E(D_f)_d=(f)_d(1-d/f)^n\le \mu_f^d\quad(0\le d\le f).
+\]
+Higher moments of this factorial form vanish. Expanding \(\mathbb E z^{D_f}\) in powers of \(z-1\) and applying \((z\,d/dz)^2\) termwise yields
+\[
+ \mathbb E[D_f^2 z^{D_f}]\le(\mu_f z+\mu_f^2 z^2)\exp(\mu_f(z-1)),\qquad z\ge1. \tag{1}
+\]
+
+\head{Concentration.}Put \(r=\log m,\ V=m/r\). At stationarity,
+\[
+ \Pr(|J-m|>r\sqrt V)=o(n^{-A})\quad\text{for every fixed }A>0. \tag{2}
+\]
+Indeed let \(w_j=j^n/j!\), \(j\ge1\). Expanding \(j^n=\sum_{\ell} S(n,\ell)(j)_\ell\) gives \(\sum_j w_j=eB_n\), and \(S(n,j)=w_j\Pr(D_j=0)\le w_j\). Thus it suffices to bound the tails of these weights.
+
+\newpage
+For real \(x>0\) define \(g(x)=n\log(1+1/x)-\log(x+1)\), so \(g(j)=\log(w_{j+1}/w_j)\). We have \(g(m)=O(1/V)\) by Taylor expansion and
+\[
+ -g'(x)=\frac{n}{x(x+1)}+\frac1{x+1}\asymp\frac1V,\qquad m/2\le x\le2m .
+\]
+Summing the linear bounds for \(g\) between \(\lfloor m\rfloor\) and \(j\) on either side gives
+\(w_j/w_{\lfloor m\rfloor}\le C\exp(-c(j-m)^2/V)\) there, since the cumulative linear error \(O((|j-m|+1)/V)\) is absorbed by decreasing \(c>0\). Outside this interval monotonicity of \(g\) bounds both tails by geometric series with ratio at most \(1/2\) toward the exterior for large \(n\). The central tail sum is \(O(m e^{-c r^2})\) relative to \(w_{\lfloor m\rfloor}\). This proves (2).
+
+\sect{Contraction from arbitrary counts}
+\head{Lemma 2.}After \(\lceil C m\rceil\) steps for a sufficiently large absolute \(C\), the count law from any starting state has total variation distance \(o(1)\) from equilibrium.
+
+\head{Proof.}For all large \(n\), let
+\[
+ b_0=\lfloor m-10V\rfloor,\quad a=10^{-6}/V,\quad
+ H(1)=0,\quad H(j+1)-H(j)=\ell(j)=e^{-a\min(j,b_0)} .
+\]
+We bound the two half steps separately. Couple \(X_f\le X_{f+1}\) by using a common uniform variable at every throw to increment the current occupied count \(x\) with probability \(1-x/f\) or \(1-x/(f+1)\), respectively. At equality the second probability is larger, and an integer gap cannot reverse in a single throw. Write \(X=X_f,\ Z=X_{f+1}\), \(G(f)=\mathbb E H(X_f)\).
+
+The sum of edge lengths between \(X\) and \(Z\) exceeds \((Z-X)\ell(f)\) by at most \(\ell(f)D_f(e^{aD_f}-1)\) for \(f<b_0\), since \(Z\le f+1\). For \(f\ge b_0\) the same bound uses \((b_0-X)_+\) in place of \(D_f\), stochastically bounded by \(D_{b_0}\) by monotonicity. Since \(\mu_f\) increases, (1) and \(e^v-1\le ve^v\) for \(v\ge0\) give
+\[
+ 0\le G(f+1)-G(f)\le \ell(f)(\mathbb E Z-\mathbb E X+a M),
+\quad
+ M=(\mu_{b_0}e^a+\mu_{b_0}^2e^{2a})e^{\mu_{b_0}(e^a-1)}.
+\]
+Here \(\mu_{b_0}\to e^{-10}\) since \(n/b_0=r+10+o(1)\), and \(M<0.001\) eventually.
+
+The expected number of empty boxes \(h(x)=x(1-1/x)^n\) has derivative
+\[
+ h'(x)=(1-1/x)^{n-1}(1+(n-1)/x).
+\]
+This is increasing for \(x\ge1\), since for \(x>1\) its derivative is \(n(n-1)(1-1/x)^{n-2}/x^3\). Moreover \(h'(b_0)\sim e^{-10}/V>20a\) eventually, using \(n/b_0^2=o(1)\).
+
+\newpage
+As \(\mathbb E Z-\mathbb E X=1-h(f+1)+h(f)\), we have proved
+\[
+ G(f+1)-G(f)\le
+ \begin{cases}
+ \ell(f)(1+0.001a),& f<b_0,\\
+ \ell(f)(1-a),&f\ge b_0 .
+ \end{cases} \tag{3}
+\]
+\head{Coupling available sizes.}For initial counts \(j,j+1\), delete a specified symbol from the cycle notation of a uniform permutation on \(k-j\) unused symbols. The resulting permutation is uniform since each outcome has \(k-j\) insertions including a singleton. The new available count \(F'\) exceeds \(F=j+Y\) by \(\Delta=0,1,2\) according as the deleted symbol was fixed, was in a cycle of length at least three, or was in a transposition. Hence \(\mathbb E\Delta\le1\), by the fixed-point means, including \(k-j=1\).
+
+For \(j\ge b_0\), summing (3) over \(\Delta\) edges gives \(\mathbb E[G(F')-G(F)]\le (1-a)\ell(j)\). For \(j<b_0\) there are at least \(k-b_0\to\infty\) unused symbols. Cauchy--Schwarz gives \(\Pr(Y\ge1)\ge(\mathbb E Y)^2/\mathbb E Y^2\ge1/2\), so
+\[
+ \mathbb E[\Delta{\bf1}_{Y\ge1}]\ge1/2-1/(k-j).
+\]
+On \(Y\ge1\), \(\ell(F)\le e^{-a}\ell(j)\). Using (3), the nonincreasing lengths and the preceding estimate yields
+\[
+ \frac{\mathbb E[G(F')-G(F)]}{\ell(j)}
+ \le (1+0.001a)\left[1-(1-e^{-a})\left(\frac12-\frac1{k-j}\right)\right]
+ \le 1-a/4
+\]
+for all sufficiently large \(n\).
+
+\head{Iteration.}Both half steps are stochastically ordered by these couplings. For any two initial counts use a common uniform quantile of the next-count laws. The expected distance in the metric \(|H(i)-H(j)|\) then equals the difference of the ordered expectations. Summing the adjacent bounds shows contraction by \(1-a/4\). Couple to a stationary count and iterate. Since the diameter is at most \(n\) and distinct counts have distance at least \(e^{-ab_0}\), the probability of unequal counts after \(t\) steps is at most
+\[
+ n\exp(ab_0-at/4).
+\]
+This is \(o(1)\) at \(t=\lceil Cm\rceil\) for a fixed sufficiently large \(C\), since \(am=10^{-6}r\) and \(\log n=r+\log r\).\finish
+
+\head{The constant start in [1].}From one symbol, the count increases by at most \(Y\) each round. Its conditional exponential moment satisfies \(\mathbb E e^{\theta Y}\le\exp(e^\theta-1)\) for \(\theta\ge0\) by the factorial moments. Therefore at \(t=\lfloor(1-\delta)m\rfloor\) the probability that \(J_t>(1-\delta/2)m\) is at most
+\(\exp(\theta+t(e^\theta-1)-\theta(1-\delta/2)m)=o(1)\)
+for small fixed \(\theta>0\). By (2) this event has equilibrium probability tending to one. This proves the conjectured lower order directly and gives order \(m\) for mixing of the partition.
+
+\newpage
+\sect{Label dynamics conditional on the sizes}
+Fix a path of successive sizes \(i\le f\ge j\) with all sizes strictly below \(k\). In this section \(i,f,j\) refer to a generic step on the path. Define
+\[
+ p=\frac{k-f}{k-i}\frac jf,\qquad q=\frac{k-f}{k-j}\frac if,\qquad
+ P=\prod_{\rm steps}p,\quad Q=\prod_{\rm steps}q .
+\]
+Write \(\nu\) for the terminal set law from a specified initial set of size \(i_0\), and \(\sigma\) for uniform measure on the final layer. For any fixed set \(A\) of symbols let
+\[
+ H_A(U)=|A\cap U|-|A|\,|U|/k.
+\]
+Uniform addition gives expected intersection \(|A\cap U|+(f-i)(|A|-|A\cap U|)/(k-i)\). Multiplication by \(j/f\) for retention and centering show that the mean of \(H_A\) multiplies by \(p\) in this step.
+
+\head{Lemma 3.}On every such path,
+\[
+ \norm{\nu-\sigma}_{\rm TV}\le
+ \min\left\{ i_0P,\ \tfrac12\sqrt{\exp(k P Q)-1}\right\}. \tag{4}
+\]
+\head{Pair coupling.}Compare two \(i\)-sets by pairing their differences bijectively. Map the added sample in one chain to the other by swapping the members of every pair. Each discrepancy disappears if its missing counterpart is added, leaving expected fraction \((k-f)/(k-i)\). Now choose a \emph{new} bijection of the two \(f\)-sets fixing the full intersection, and use it to couple the retained \(j\)-subsets. This leaves fraction \(j/f\) in expectation. Starting the second chain uniformly keeps it uniform on every layer. The probability of any unmatched pair at the end is at most \(i_0P\).
+
+\head{Decomposition by degree.}For the second bound we give the slice argument explicitly (see also [4]). Let \(U_s\) take a function on \(s\)-sets to its sum over the \(s\)-subsets of each \((s+1)\)-set. Let \(D_{s+1}\) be its counting-measure transpose. At level zero take \(D_0=0\), and interpret the lowering and raising product there as zero. Counting diagonal terms and canceling one-element swaps gives
+\[
+ D_{s+1}U_s-U_{s-1}D_s=(k-2s)I.
+\]
+Taking inner products shows \(U_s\) injective for \(s<k/2\). Thus the kernel of \(D_d\) has dimension \(h_d=\binom kd-\binom k{d-1}\) for \(0\le d\le k/2\), using \(\binom k{-1}=0\).
+For \(v\) in this kernel lift to every \(s\ge d\) by
+\[
+ v_s(B)=\sum_{A\subseteq B,\ |A|=d} v(A).
+\]
+For \(s>d\), counting extensions gives \(U_{s-1}v_{s-1}=(s-d)v_s\). Applying the commutator inductively starting at \(D_dv=0\) gives \(D_s v_s=(k-s-d+1)v_{s-1}\).
+
+\newpage
+By adjointness in counting measure,
+\[
+ (s-d)\norm{v_s}_2^2=(k-s-d+1)\norm{v_{s-1}}_2^2 .
+\]
+Thus the lift is injective through \(s=k-d\) and vanishes thereafter. Lifts from distinct degrees are orthogonal. Indeed move the raising operators of the lower degree across the inner product until a lowering operator annihilates the higher starting degree. For a fixed \(s\), summing the dimensions \(h_d\) through \(\min(s,k-s)\) gives \(\binom ks\), so this accounts for the whole space.
+
+\head{Path operator.}Given an \(i\)-set, averaging \(v_f\) over all its \(f\)-supersets gives \((k-f)_d/(k-i)_d\) times \(v_i\), by iterating the lowering identity and dividing each time by the number of possible extensions. Averaging \(v_j\) over a uniform \(j\)-subset of an \(f\)-set gives \((j)_d/(f)_d\) times \(v_f\) by inclusion probabilities. Thus the conditional expectation operator from output functions to input functions multiplies the lift in each step by
+\[
+ c_d(i,f,j)=\frac{(k-f)_d(j)_d}{(k-i)_d(f)_d}.
+\]
+A degree missing on any layer contributes zero. In particular, lowering through \(s=d\) kills the degree by definition. All displayed ratios for surviving degrees have nonzero denominators.
+
+With \emph{uniform probability} inner products the adjoint runs the path backwards. Indeed a uniform subset and its uniform extension give equal mass to every incident pair, and the reverse conditional is uniform thinning. The composition with the adjoint therefore has eigenvalue
+\[
+ \prod_{\rm steps} c_d(i,f,j)c_d(j,f,i)\ \le\ (PQ)^d
+\]
+on each surviving degree \(d\). The inequality follows from \((u)_d/(v)_d\le(u/v)^d\) for \(d\le u\le v\).
+
+\head{From trace to distance.}Write \(M(x,y)\) for the path transition probabilities and \(\sigma_0\) for the uniform initial layer. Permuting symbols transitively on initial sets leaves the terminal uniform law invariant. Thus the squared density distance from \(\sigma\) is the same for every initial row. Its average plus one is
+\[
+ \sum_{x,y}\sigma_0(x)\frac{M(x,y)^2}{\sigma(y)},
+\]
+the trace of the path operator times its uniform adjoint, by the formula for reverse conditional probabilities. Degree zero contributes one. Removing it leaves
+\[
+ \sum_y\frac{(\nu(y)-\sigma(y))^2}{\sigma(y)}
+ \le \sum_{d\ge1}\binom kd(PQ)^d
+ \le e^{kPQ}-1 .
+\]
+Cauchy--Schwarz gives the second bound of (4).\finish
+
+Both bounds extend by convexity to any initial law on the prescribed starting layer. The two estimates will be useful in different alphabet ranges.
+
+\newpage
+\sect{The random clock and the upper bound}
+Run the count with its stationary initial distribution. No uniformity of the initial label set given its size is assumed. Consider a deterministic number of steps \(t\asymp n\), and denote the sizes at round \(s\) by \((J_{s-1},F_s,J_s)\). We claim
+\[
+ \log P=-(1+o_{\Pr}(1))t/m,\qquad
+ \log Q=-(1+o_{\Pr}(1))t/m. \tag{5}
+\]
+These statements are on the event that every layer is strictly below \(k\), which has probability tending to one.
+
+\head{Counts and increments.}By (2) and a union bound, all \(J_s=m+O(r\sqrt V)\) with probability tending to one. Also \(Y_s=F_s-J_{s-1}\le r^2\) simultaneously with high probability by the factorial tail bound. Thus \(J_s,F_s\sim m\) uniformly over this path, since \(r\sqrt V+r^2=o(m)\). In particular \(k\ge mr\) keeps these layers away from \(k\).
+
+Let \(\mathcal F_{s-1}\) be the history up to the prior word. The variables \(Y_s-\mathbb E[Y_s\mid\mathcal F_{s-1}]\) have mean zero given the past and second moments bounded by two. Their sum has second moment at most \(2t\) by orthogonality. All conditional means are one on the central event. The other increments telescope against \(J_t-J_0\). In the notation of individual steps, we obtain
+\[
+ \sum(f-i)=t+o_{\Pr}(t),\qquad
+ \sum(f-j)=t+o_{\Pr}(t).
+\]
+
+\head{Two products.}By the mean value theorem, on the central event,
+\[
+ \sum\log(j/f)=-\frac{1+o(1)}{m}\sum(f-j),\qquad
+ \left|\sum\log\frac{k-f}{k-i}\right|\le\frac{2}{k}\sum(f-i).
+\]
+All increments are nonnegative, so the relative errors in the first sum are uniform. Since \(m/k\le1/r\to0\), adding these estimates gives (5) for \(P\). Interchanging \(i\) and \(j\) gives the assertion for \(Q\).
+
+\head{Upper bound in Theorem 1.}Start from any word. After \(\lceil Cm\rceil\) steps replace the count law by equilibrium while keeping the conditional label law given each count. On missing counts use any such law. Lemma 2 bounds the total variation cost by \(o(1)\), which cannot increase under subsequent transitions by the triangle inequality. The remaining time at \(\lceil(1+\delta)T\rceil\) is at least \((1+\delta/2)T\) eventually, since \(L\to\infty\). It is of order \(n\), since \(\tfrac12\log n\le L\le\log m\) for large \(n\).
+
+If \(k\le m^2\), (5) gives \(k P Q\to0\) in probability. If \(k>m^2\), \(J_0P\to0\) in probability for the replaced initial count \(J_0\sim m\) in probability. In either case (4), capped at one, tends to zero in mean. Averaging the uniform terminal layers yields stationarity, proving the upper bound.
+
+\newpage
+\sect{Distinguishing the surviving labels}
+For the lower bound choose an initial count \(J_0\) from its equilibrium law. Given that count take the first \(J_0\) symbols and any word with exactly that support. The distance from this mixture is at most the worst starting distance by convexity. Set
+\[
+ A=\{1,\ldots,\lfloor2m\rfloor\},\quad
+ t=\lfloor(1-\delta)T\rfloor,\qquad
+ u=\frac m4\exp(-(1-\delta/2)L).
+\]
+Here \(2m<k\) for large \(n\). Consider the test \(H_A(U_t)>u\), which uses only the final word.
+
+\head{Conditional signal.}With probability tending to one, the initial support lies in \(A\) and \(H_A(U_0)=J_0(1-|A|/k)\ge m/2\). Conditional on the size path the terminal mean is \(\beta=P H_A(U_0)\) by Section 4. By (5), \(\beta\ge2u\) with probability tending to one. Moreover
+\[
+ u=\tfrac14\max\{1,m/\sqrt k\}\,\exp(\delta L/2).
+\]
+Thus \(u\to\infty\) and \(m/\sqrt k=o(u)\) in both ranges of \(k\).
+
+\head{Conditional noise.}Given a size path the membership indicators of different symbols have nonpositive pairwise covariances at every half step. This holds at the start because the set is then specified. In uniform thinning from size \(f\) to \(j\), each one-point inclusion probability is multiplied by \(j/f\) and each two-point probability by \(j(j-1)/(f(f-1))\le(j/f)^2\) for \(f\ge2\). For \(f\le1\) joint inclusion is impossible. Uniform addition is uniform thinning of the complement, and complementing both indicators preserves covariance. This proves the assertion inductively.
+
+The conditional variance of \(H_A(U_t)\) is therefore at most the conditional mean of \(|A\cap U_t|\), namely \(|A|J_t/k+\beta\). Restrict to the typical paths above with \(J_t\le2m\). The conditional probability of a false negative is at most
+\[
+ \frac{4m^2/k+\beta}{(\beta-u)^2}
+ \le \frac{4m^2}{ku^2}+\frac2u=o(1).
+\]
+At stationarity and conditional on \(J_t\le2m\) of any given size, the set is a uniform subset. The centered statistic has mean zero and variance at most \(4m^2/k\) by the same thinning argument. Its false positive probability is \(o(1)\). Removing the atypical paths and counts costs \(o(1)\) by (2) and (5). Thus the event separates the two laws with probability difference tending to one. This completes the proof of Theorem 1.\finish
+
+\newpage
+\sect{Exact checks and limits}
+\head{Transition probabilities.}For supports \(U,W\) of sizes \(i,j\), let \(z=|U\cup W|\), and let \(D^*_h\) be the number of derangements of \(h\) objects. The exact used-set transition probability is
+\[
+ \sum_{f=z}^k \binom{k-z}{f-z}
+ \frac{D^*_{k-f}}{(k-i)!}\frac{j!\,S(n,j)}{f^n}.
+\]
+Choose the extra fixed symbols, derange all others, and count words onto \(W\). The programs compare this expression with direct enumeration of compatible permutations and words for \(1\le n\le4\), \(k=n,n+1\). All 1,420 entries agree. The analytical implementation also checks row sums and detailed balance.
+
+\head{Conditional label calculations.}For each \(2\le k\le7\), \(1\le i,j\le f\le k\), use one input set and count all incident extension and retention pairs. If \(a_W\) is the number giving output \(W\), Section 4 predicts
+\[
+ \binom kj\frac{\sum_W a_W^2}{(\sum_W a_W)^2}
+ =
+ 1+\sum_{d=1}^{\min(i,k-i,j,k-j,k-f)}
+ \left(\binom kd-\binom k{d-1}\right)
+ \frac{\binom id\binom jd\binom{k-f}d^2}
+ {\binom fd^2\binom{k-i}d\binom{k-j}d}.
+\]
+For \(f=k\) the output is uniform and the sum is empty. All 335 equalities hold in rational arithmetic. These checks concern finite identities. The limit comes from the uniform estimates in the proof.
+
+\head{Limits.}The theorem specifies a multiplicative cutoff location. It does not identify a limit profile or a sharp window. For the chain on partitions we prove only the order of the mixing time. Direct samplers for uniform set partitions are available (see [1, Section 6.1]). This analysis concerns the specified Markov chain.
+
+\disclose
+
+{\small\raggedright
+\head{References}\par
+[1] J. E. Paguyo, Mixing times of a Burnside process Markov chain on set partitions, Advances in Applied Mathematics 175 (2026), 103047. Page and theorem references use \url{https://arxiv.org/pdf/2207.14269v3}.\par
+[2] I. Z. Feng, The dual Burnside process, Journal of Theoretical Probability 39 (2026), 78. Theorem numbers use \url{https://arxiv.org/abs/2510.25202v4}.\par
+[3] H. Lacoin and R. Leblond, Cutoff phenomenon for the simple exclusion process on the complete graph. \url{https://arxiv.org/abs/1010.4866}.\par
+[4] Y. Filmus, Orthogonal basis for functions over a slice of the Boolean hypercube. \url{https://arxiv.org/abs/1406.0142}.\par
+[5] I. Z. Feng and J. E. Paguyo, Gaussian limit profiles for cut-and-paste processes. \url{https://arxiv.org/abs/2612.17338}.
+}
+\end{document}
