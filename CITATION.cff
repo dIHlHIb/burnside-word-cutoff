@@ -1,14 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite the article for the proof and this software for the checks."
+message: "Please cite the relevant manuscript for the proof and this software for the checks."
 type: software
-title: "Cutoff for the Burnside chain on words with a growing alphabet (verification programs)"
+title: "Burnside chains on words and set partitions"
 authors:
   - name: "dIHlHIb"
 license: MIT
-version: "1.0.0"
+version: "1.1.0"
 preferred-citation:
-  type: manuscript
-  title: "Cutoff for the Burnside chain on words with a growing alphabet"
+  type: unpublished
+  title: "The spectral gap and median cut of the Burnside chain on set partitions"
   authors:
     - name: "dIHlHIb"
   year: 2026
+references:
+  - type: unpublished
+    title: "Cutoff for the Burnside chain on words with a growing alphabet"
+    authors:
+      - name: "dIHlHIb"
+    year: 2026

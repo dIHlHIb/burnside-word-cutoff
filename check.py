@@ -22,3 +22,6 @@ for k in range(2, 8):
                 traces += 1
 assert traces == 335
 print(traces, "conditional trace identities agree")
+
+import verify
+verify.run()

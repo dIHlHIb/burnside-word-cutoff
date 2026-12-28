@@ -30,9 +30,9 @@
 \newcommand{\finish}{\hfill\(\square\)}
 \newcommand{\opening}[1]{\thispagestyle{plain}
 {\Large\bfseries\color{ink}#1\par}
-{\normalsize dIHlHIb\quad\textcolor{grey}{24 December 2026}\par}
+{\normalsize dIHlHIb\quad\textcolor{grey}{24 December 2026, corrected 28 December 2026}\par}
 \vspace{5pt}{\color{sea}\hrule height .9pt}\vspace{6pt}}
-\newcommand{\disclose}{\smallskip\par{\small\head{Disclosure.}Proofs, programs and text were produced with heavy use of AI systems. Independent AI reviews re-derived the proofs. No human expert or journal has reviewed this work.\par}}
+\newcommand{\disclose}{\smallskip\par{\small\head{Disclosure.}AI systems produced the proofs, programs and text. No human has reviewed this work.\par}}
 \renewcommand{\labelitemi}{\(\bullet\)}
 \begin{document}
 
@@ -48,7 +48,7 @@ Write \(K\) for this kernel, \(\pi\) for its stationary law and
  d(t)=\max_x\frac12\sum_y|K^t(x,y)-\pi(y)|,\qquad
  t_{\rm mix}(\eps)=\min\{t:d(t)\le\eps\}.
 \]
-Theorem 1.1 of [1] gives \(d(t)\le n(1-1/(2k))^t\). Section 6.3, pp.\ 13--14, conjectures the word-chain lower bound \(t_{\rm mix}=\Omega(n/\log n)\) for \(k\ge n\), suggesting a start at the constant word. We prove that bound from this start and locate the worst-case transition. All logarithms are natural.
+Theorem 1.1 of [1] states \(d(t)\le n(1-1/(2k))^t\). Section 6.3, pp.\ 13--14, conjectures the word-chain lower bound \(t_{\rm mix}=\Omega(n/\log n)\) for \(k\ge n\), suggesting a start at the constant word. We prove that bound from this start and locate the worst-case transition. All logarithms are natural.
 
 \head{Theorem 1.}Let \(m>1\) solve \(m\log m=n\). Along every sequence \(k=k(n)\ge n\), put
 \[
@@ -102,7 +102,7 @@ Summing the linear bounds for \(g\) between \(\lfloor m\rfloor\) and \(j\) on ei
  b_0=\lfloor m-10V\rfloor,\quad a=10^{-6}/V,\quad
  H(1)=0,\quad H(j+1)-H(j)=\ell(j)=e^{-a\min(j,b_0)} .
 \]
-We bound the two half steps separately. Couple \(X_f\le X_{f+1}\) by using a common uniform variable at every throw to increment the current occupied count \(x\) with probability \(1-x/f\) or \(1-x/(f+1)\), respectively. At equality the second probability is larger, and an integer gap cannot reverse in a single throw. Write \(X=X_f,\ Z=X_{f+1}\), \(G(f)=\mathbb E H(X_f)\).
+We bound the two half steps separately. Couple \(X_f\le X_{f+1}\) by using a common uniform variable at every throw to increment the current occupied count \(x\) with probability \(1-x/f\) or \(1-x/(f+1)\), respectively. At equal counts the second probability is at least as large (both are one at \(x=0\)). An integer gap cannot reverse in one throw. Write \(X=X_f,\ Z=X_{f+1}\), \(G(f)=\mathbb E H(X_f)\).
 
 The sum of edge lengths between \(X\) and \(Z\) exceeds \((Z-X)\ell(f)\) by at most \(\ell(f)D_f(e^{aD_f}-1)\) for \(f<b_0\), since \(Z\le f+1\). For \(f\ge b_0\) the same bound uses \((b_0-X)_+\) in place of \(D_f\), stochastically bounded by \(D_{b_0}\) by monotonicity. Since \(\mu_f\) increases, (1) and \(e^v-1\le ve^v\) for \(v\ge0\) give
 \[
@@ -288,7 +288,7 @@ Choose the extra fixed symbols, derange all others, and count words onto \(W\). 
 \]
 For \(f=k\) the output is uniform and the sum is empty. All 335 equalities hold in rational arithmetic. These checks concern finite identities. The limit comes from the uniform estimates in the proof.
 
-\head{Limits.}The theorem specifies a multiplicative cutoff location. It does not identify a limit profile or a sharp window. For the chain on partitions we prove only the order of the mixing time. Direct samplers for uniform set partitions are available (see [1, Section 6.1]). This analysis concerns the specified Markov chain.
+\head{Limits.}The theorem specifies a multiplicative cutoff location. It does not identify a limit profile or a sharp window. The companion note studies the partition spectrum and a median cut. Direct samplers for uniform set partitions are available (see [1, Section 6.1]). This analysis concerns the specified Markov chain.
 
 \disclose
 
